@@ -1,0 +1,57 @@
+{
+  "lifeos-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bun ./hooks/agy-bridge.ts SessionStart",
+        "timeout": 15
+      }
+    ]
+  },
+  "lifeos-pre-invocation": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "bun ./hooks/agy-bridge.ts PreInvocation",
+        "timeout": 20
+      }
+    ]
+  },
+  "lifeos-pre-tool": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|edit_file|write_file|invoke_subagent|ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun ./hooks/agy-bridge.ts PreToolUse",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "lifeos-post-tool": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun ./hooks/agy-bridge.ts PostToolUse",
+            "timeout": 35
+          }
+        ]
+      }
+    ]
+  },
+  "lifeos-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bun ./hooks/agy-bridge.ts Stop",
+        "timeout": 30
+      }
+    ]
+  }
+}

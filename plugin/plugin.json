@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lifeos",
+  "displayName": "LifeOS",
+  "version": "8.761.0",
+  "description": "Antigravity plugin adaptation of Daniel Miessler's LifeOS (v8.761.0) — personal intent engineering with TELOS, the Algorithm, skills, agents, and lifecycle hooks.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Set up LifeOS and walk me through writing my TELOS",
+    "Run a research council on this question",
+    "Hill-climb check: am I moving toward my ideal state?"
+  ],
+  "author": {
+    "name": "Adapted from Daniel Miessler (LifeOS)",
+    "url": "https://github.com/danielmiessler/LifeOS"
+  },
+  "homepage": "https://ourlifeos.ai",
+  "repository": "https://github.com/danielmiessler/LifeOS",
+  "license": "MIT",
+  "keywords": ["lifeos", "pai", "telos", "productivity", "agents", "skills"]
+}

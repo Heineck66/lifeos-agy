@@ -1,0 +1,41 @@
+# LIFEOS_CONFIG.toml — user-owned LifeOS configuration
+#
+# Bootstrap default. The LifeOS Setup + Interview fill in your real values.
+# Canonical source for principal identity, DA identity, voice config, integration
+# credentials, and path roots. System code reads these through
+# LIFEOS/TOOLS/LifeosConfig.ts (loadLifeosConfig()). Secrets stay in ~/.claude/.env — never here.
+#
+# This file lives under LIFEOS/USER/CONFIG/ (USER zone) — it never ships in a public
+# release with real values; this is the clean scaffold. It is yours; edit freely.
+#
+# Schema reference: the `LifeosConfig` interface in LIFEOS/TOOLS/LifeosConfig.ts.
+
+[principal]
+name = "Your Name"                 # required — your display name
+pronunciation = ""                 # optional — phonetic spelling if needed
+timezone = "{{TIMEZONE}}"   # required — IANA timezone; the installer writes the machine's zone here
+hometown = ""                      # optional
+currency = "USD"                   # optional — ISO 4217, drives Pulse Finances tab formatting
+
+[da]
+name = "Aria"                      # required — your DA's name (rename to anything)
+full_name = ""
+display_name = ""
+color = "#3B82F6"
+
+[da.voices.main]
+fish_reference_id = "YOUR_FISH_REFERENCE_ID"  # your Fish Audio voice model id (Interview sets it); voice stays off until FISH_API_KEY is set
+fish_speed = 1.0
+
+[integrations.cloudflare]
+# Token lives in ~/.claude/.env (never here). Account ID is non-secret.
+token_env_var = "CLOUDFLARE_API_TOKEN"
+
+[paths]
+# user_dir and projects_dir are resolved by LifeosConfig.ts. The values below are
+# the fallback defaults. If CLAUDE_CONFIG_DIR or LIFEOS_SKILLS_DIR env vars are
+# set (for project-scoped installs), those override these hardcoded paths. Edit
+# these only to relocate within the default install root.
+# public issue #1665, @rogdex24
+user_dir = "~/.config/LIFEOS/USER"
+projects_dir = "~/Projects"

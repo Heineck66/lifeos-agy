@@ -1,0 +1,29 @@
+FROM docker.io/oven/bun:1-debian
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    jq \
+    ripgrep \
+    && rm -rf /var/lib/apt/lists/*
+
+# Ensure UID 1000 exists with /home/agent as a clean, writable container-local HOME
+# (oven/bun images ship a `bun` user at UID 1000; rename/reuse if present).
+RUN if getent passwd 1000 >/dev/null 2>&1; then \
+      existing_user="$(getent passwd 1000 | cut -d: -f1)"; \
+      if [ "$existing_user" != "agent" ]; then \
+        usermod -l agent -d /home/agent -m "$existing_user" 2>/dev/null || true; \
+      fi; \
+    else \
+      groupadd -g 1000 agent && useradd -u 1000 -g 1000 -m -d /home/agent -s /bin/bash agent; \
+    fi && \
+    mkdir -p /home/agent/.gemini/antigravity-cli /home/agent/.claude /workspace && \
+    chown -R 1000:1000 /home/agent /workspace
+
+ENV HOME=/home/agent
+WORKDIR /workspace
+USER 1000:1000

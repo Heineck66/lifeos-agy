@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">LifeOS</title>
+  <!-- LifeOS emblem: orbital rings around a hill-climb path toward the ideal state. 13px (~10%) padding. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="51" fill="#0F172A"/>
+  <circle cx="64" cy="64" r="51" fill="none" stroke="url(#g)" stroke-width="4"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M34 86 L52 68 L62 76 L86 46" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="86" r="5" fill="#F8FAFC"/>
+  <circle cx="90" cy="42" r="8" fill="#F59E0B"/>
+  <circle cx="90" cy="42" r="3" fill="#FEF3C7"/>
+</svg>
